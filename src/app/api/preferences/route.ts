@@ -3,8 +3,11 @@ import {
   getStoredPreferences,
   saveStoredPreferences,
 } from "@/lib/server-store";
-import type { UserPreferences } from "@/types/nexora";
+import { validatePreferencesPayload } from "@/lib/validation";
 
+/**
+ * GET /api/preferences — Loads persisted adaptive preferences for a session.
+ */
 export async function GET(request: NextRequest) {
   const sessionId =
     request.nextUrl.searchParams.get("sessionId") || "demo-session";
@@ -12,17 +15,18 @@ export async function GET(request: NextRequest) {
   return NextResponse.json(result);
 }
 
+/**
+ * POST /api/preferences — Validates and persists adaptive user preferences.
+ */
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as UserPreferences;
-    if (!body || typeof body !== "object" || !body.sessionId) {
-      return NextResponse.json(
-        { error: "Invalid preferences payload" },
-        { status: 400 }
-      );
+    const raw = await request.json();
+    const parsed = validatePreferencesPayload(raw);
+    if (!parsed.ok) {
+      return NextResponse.json({ error: parsed.error }, { status: 400 });
     }
 
-    const result = await saveStoredPreferences(body);
+    const result = await saveStoredPreferences(parsed.data);
     return NextResponse.json(result);
   } catch {
     return NextResponse.json(

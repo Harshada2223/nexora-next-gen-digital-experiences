@@ -90,9 +90,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 5. Quality Checks
+### 5. Automated Testing & Quality Checks
+
+NEXORA includes a full automated test suite powered by **Vitest** and **React Testing Library** covering utilities, input validation, recommendation scoring, fallback persistence, all 5 Next.js API route handlers, and interactive UI/accessibility components, plus a GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 
 ```bash
+npm test
 npm run typecheck
 npm run lint
 npm run build

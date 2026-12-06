@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DEMO_ANALYTICS_BENCHMARK } from "@/lib/nexora-data";
 import { getSessionEvents, recordSessionEvent } from "@/lib/server-store";
-import type { SessionEvent } from "@/types/nexora";
+import { validateAnalyticsPayload } from "@/lib/validation";
 
+/**
+ * GET /api/analytics — Returns simulated benchmark metrics alongside live session events.
+ */
 export async function GET(request: NextRequest) {
   const sessionId =
     request.nextUrl.searchParams.get("sessionId") || "demo-session";
@@ -15,21 +18,18 @@ export async function GET(request: NextRequest) {
   });
 }
 
+/**
+ * POST /api/analytics — Validates and stores a real user interaction event.
+ */
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as {
-      sessionId?: string;
-      event?: SessionEvent;
-    };
-    if (!body?.event || !body.event.label) {
-      return NextResponse.json(
-        { error: "Missing analytics event payload" },
-        { status: 400 }
-      );
+    const raw = await request.json();
+    const parsed = validateAnalyticsPayload(raw);
+    if (!parsed.ok) {
+      return NextResponse.json({ error: parsed.error }, { status: 400 });
     }
 
-    const sessionId = body.sessionId || "demo-session";
-    await recordSessionEvent(sessionId, body.event);
+    await recordSessionEvent(parsed.sessionId, parsed.event);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json(

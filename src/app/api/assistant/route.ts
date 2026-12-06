@@ -3,12 +3,8 @@ import {
   DEFAULT_PREFERENCES,
   generatePersonalizedRecommendations,
 } from "@/lib/nexora-data";
+import { validateAssistantPayload } from "@/lib/validation";
 import type { AssistantAction, UserPreferences } from "@/types/nexora";
-
-interface AssistantRequest {
-  message: string;
-  preferences?: Partial<UserPreferences>;
-}
 
 function buildContextualDemoReply(
   rawMessage: string,
@@ -202,20 +198,21 @@ async function tryOpenAIReply(
   return data?.choices?.[0]?.message?.content ?? null;
 }
 
+/**
+ * POST /api/assistant — Routes NEXA queries to configured LLM APIs or Demo Intelligence.
+ */
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as AssistantRequest;
-    const message = body?.message?.trim();
-    if (!message) {
-      return NextResponse.json(
-        { error: "Message is required" },
-        { status: 400 }
-      );
+    const raw = await request.json();
+    const parsed = validateAssistantPayload(raw);
+    if (!parsed.ok) {
+      return NextResponse.json({ error: parsed.error }, { status: 400 });
     }
 
+    const message = parsed.message;
     const prefs: UserPreferences = {
       ...DEFAULT_PREFERENCES,
-      ...(body.preferences ?? {}),
+      ...parsed.preferences,
     };
 
     const demo = buildContextualDemoReply(message, prefs);
