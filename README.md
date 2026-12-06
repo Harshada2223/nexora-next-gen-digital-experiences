@@ -54,7 +54,7 @@ NEXORA introduces a **Real-Time Adaptive Experience Engine** that unifies:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/nexora-next-gen-digital-experiences.git
+git clone https://github.com/Harshada2223/nexora-next-gen-digital-experiences.git
 cd nexora-next-gen-digital-experiences
 ```
 
