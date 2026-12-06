@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-space: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --nexora-bg: 5 8 22;
+  --nexora-surface: 11 16 33;
+  --nexora-elevated: 17 24 49;
+  --nexora-border: 51 65 85;
+  --nexora-text: 241 245 249;
+  --nexora-muted: 148 163 184;
+  --nexora-accent: 59 130 246;
+  --nexora-secondary: 139 92 246;
+  --nexora-cyan: 34 211 238;
+  --nexora-font-size: 16px;
+  --nexora-font-scale: 1;
+}
+
+html {
+  font-size: var(--nexora-font-size, 16px);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--nexora-bg));
+  color: rgb(var(--nexora-text));
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-dyslexia="on"] body {
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+  line-height: 1.75;
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Keyboard focus clarity */
+*:focus-visible {
+  outline: 2px solid rgb(var(--nexora-cyan));
+  outline-offset: 2px;
+}
+
+[data-focus="enhanced"] *:focus-visible {
+  outline: 3px solid rgb(var(--nexora-cyan));
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgb(var(--nexora-accent) / 0.28);
+}
+
+/* Glassmorphism & adaptive surfaces */
+.nexora-glass {
+  background: rgb(var(--nexora-surface) / 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgb(var(--nexora-border) / 0.45);
+}
+
+html.light .nexora-glass {
+  background: rgb(var(--nexora-surface) / 0.85);
+  border: 1px solid rgb(var(--nexora-border) / 0.65);
+  box-shadow: 0 10px 30px -12px rgb(15 23 42 / 0.08);
+}
+
+[data-contrast="high"] .nexora-glass {
+  background: rgb(var(--nexora-surface));
+  backdrop-filter: none;
+  border: 2px solid rgb(var(--nexora-text) / 0.85);
+}
+
+/* Adaptive layout density helpers */
+[data-layout="compact"] .nexora-card-pad {
+  padding: 0.9rem !important;
+}
+
+[data-layout="simplified"] .nexora-secondary-chrome {
+  display: none !important;
+}
+
+.nexora-gradient-text {
+  background: linear-gradient(
+    120deg,
+    rgb(var(--nexora-text)) 0%,
+    rgb(var(--nexora-cyan)) 48%,
+    rgb(var(--nexora-secondary)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-contrast="high"] .nexora-gradient-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: rgb(var(--nexora-text));
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--nexora-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--nexora-border) / 0.7);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--nexora-accent) / 0.8);
+}
